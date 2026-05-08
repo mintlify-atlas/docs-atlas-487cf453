@@ -1,0 +1,73 @@
+---
+title: "Run PenPrint locally for development using Vite HMR"
+description: "Clone the PenPrint repository, install dependencies, and start the Vite dev server with hot module replacement — no C toolchain needed."
+---
+
+Running PenPrint locally gives you a fully functional editor with hot module replacement. The WebAssembly engine that converts SVG to GCODE is pre-compiled and checked into the repository, so you don't need any C toolchain to get started.
+
+<Steps>
+
+<Step title="Clone the repository">
+
+```bash
+git clone https://github.com/howtodo1/printer-web.git
+cd printer-web
+```
+
+</Step>
+
+<Step title="Install dependencies">
+
+<CodeGroup>
+
+```bash npm
+npm install
+```
+
+```bash yarn
+yarn install
+```
+
+```bash pnpm
+pnpm install
+```
+
+</CodeGroup>
+
+</Step>
+
+<Step title="Start the development server">
+
+```bash
+npm run dev
+```
+
+The dev server starts at `http://localhost:5173` (the Vite default port). The app uses hot module replacement — changes to source files reflect in the browser immediately without a full page reload.
+
+</Step>
+
+<Step title="Type checking">
+
+```bash
+npm run typecheck
+```
+
+This runs `react-router typegen && tsc`: first generating route types from your React Router config, then running the TypeScript compiler to check the full project.
+
+</Step>
+
+</Steps>
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| UI framework | React 19 with React Router v7 (SSR enabled) |
+| Build tooling | Vite + Tailwind CSS v4 |
+| Canvas editor | Fabric.js v7 |
+| Font handling | opentype.js |
+| GCODE engine | `penprint.wasm` (WebAssembly) |
+
+<Note>
+  The `penprint.wasm` binary and its `printthing.mjs` loader are pre-compiled and checked into the `public/` directory. You don't need Emscripten or any C/C++ toolchain to run the dev server — the binary is loaded at runtime directly from `public/`.
+</Note>

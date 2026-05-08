@@ -1,0 +1,53 @@
+---
+title: "Troubleshoot common 3D printer pen-drawing problems"
+description: "Fix common problems when drawing with a pen on a 3D printer — from the pen not touching the paper to wobbly lines and mismatched GCODE output."
+---
+
+Pen drawing with a 3D printer involves a few more variables than standard filament printing. The issues below cover the most common problems and how to resolve them.
+
+<AccordionGroup>
+  <Accordion title="The pen isn't touching the paper">
+    Your **GCODE DOWN** Z value is too high — the pen is stopping before it reaches the paper.
+
+    - Lower the Z value in **GCODE DOWN** (use a smaller number, e.g., change `G0 Z5` to `G0 Z3`).
+    - Re-calibrate by using your printer's manual controls to jog Z downward until the pen tip just makes contact with the paper, then note that value.
+
+    See [Setting up your 3D printer](/printer/setup) for the full calibration process.
+  </Accordion>
+
+  <Accordion title="The pen is dragging or pressing too hard">
+    Your **GCODE DOWN** Z value is too low — the pen is being pushed past the paper surface.
+
+    - Raise the Z value in **GCODE DOWN** slightly (use a larger number, e.g., change `G0 Z1` to `G0 Z2`).
+    - This can also happen if the pen mount shifted during a print. Check that the pen is still secure and re-calibrate if necessary.
+  </Accordion>
+
+  <Accordion title="Lines are wobbly or inconsistent">
+    There are three common causes:
+
+    - **Loose pen mount** — tighten whatever is securing the pen. Any play in the mount translates directly into line inconsistency.
+    - **Speed too high** — reduce **SPEED** to 15 mm/s or lower. Slower movement gives the pen time to track the path accurately.
+    - **Drawing surface is not flat or secured** — make sure your paper is flat and cannot slide during the print.
+  </Accordion>
+
+  <Accordion title="The drawing is cut off or the printer travels outside the paper">
+    - The PenPrint canvas is fixed at 100 mm × 100 mm. Make sure your paper covers at least that area.
+    - Your printer may not be homed correctly before the print starts. Run `G28 X Y` to home the X and Y axes, then start the print again. The GCODE preamble does this automatically, but if you start mid-file you may need to home manually.
+  </Accordion>
+
+  <Accordion title="The preview looks right but the GCODE doesn't match">
+    The preview canvas and the downloaded GCODE both come from the same SVG export, so they should always match.
+
+    - If you see a discrepancy, try refreshing the page and recreating the design from scratch.
+    - Make sure you clicked **Preview image** and **Download GCODE** from the same canvas state — modifying objects after previewing but before downloading can cause a mismatch.
+  </Accordion>
+
+  <Accordion title="The 'Download GCODE' button doesn't trigger a download">
+    - Some browsers block file downloads from web apps. Check your browser's download permissions and allow downloads from the PenPrint site.
+    - Make sure you have placed at least one object on the canvas before clicking **Download GCODE**. An empty canvas produces no drawing moves, and some browsers may not trigger a download for a near-empty file.
+  </Accordion>
+
+  <Accordion title="Letters look odd or jagged">
+    This is expected behavior. PenPrint uses a stroke-based font (Hershey-style) rather than a standard outline typeface. Each character is made up of individual pen strokes, which is how pen plotters represent text. The result will look different from printed or screen fonts, but it is correct for a drawing-based output.
+  </Accordion>
+</AccordionGroup>

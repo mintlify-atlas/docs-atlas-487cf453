@@ -1,81 +1,48 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: "Quickstart: create and print your first PenPrint design"
+description: "Follow these steps to create your first design in PenPrint, preview it as pen strokes, and download the GCODE file for your 3D printer."
 ---
 
-## Get started in three steps
+PenPrint runs entirely in your browser — no installation, no account required. Open the app and you're ready to design.
 
-Get your documentation site running locally and make your first customization.
+<Tip>
+  Start simple — one or two objects — to verify your printer settings before creating complex compositions. It's much easier to troubleshoot pen height and speed on a small design.
+</Tip>
 
-### Step 1: Set up your local environment
+<Steps>
+  <Step title="Open PenPrint in your browser">
+    Navigate to the PenPrint web app. The canvas loads immediately with no sign-in required.
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Add a text object">
+    Click the **T** button in the toolbar above the canvas. A default text path appears on the canvas. Select it, then edit the content in the **Object Properties** panel on the left. You can also adjust the **LINE SPACING** value in the same panel to control vertical spacing between lines.
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Add an icon">
+    Click the **image** button in the toolbar. A default SVG icon appears on the canvas. Select it to open the **Object Properties** panel, then:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    1. Type a keyword in the search field and click **Search** to filter the icon library.
+    2. Click any icon in the scrollable row to swap it in.
+    3. Alternatively, click **Upload SVG** to use your own `.svg` file.
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Arrange objects">
+    Drag each object to position it on the canvas. Use the canvas handles to scale and rotate. Repeat steps 2–4 for as many objects as you want — they'll come together to form your composition.
+  </Step>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Preview pen strokes">
+    Click **Preview image**. A second canvas appears to the right of the editor showing how your design will look when drawn as actual pen strokes. Filled areas and rendering details are stripped away, leaving only the paths the printer will follow. Review this preview before downloading — what you see here is what your printer will draw.
+  </Step>
 
-### Step 3: Go live
+  <Step title="Download GCODE">
+    Click **Download GCODE**. The `.gcode` file downloads automatically. Load it on your 3D printer to start drawing.
+  </Step>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+  <Step title="Share your design (optional)">
+    Click **Send to me!** to submit your design. If it looks cool, it might get printed and featured on the site — useful if you don't have a printer of your own.
+  </Step>
+</Steps>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  The canvas is fixed at 100mm × 100mm, matching a standard 3D printer workspace. Before downloading, adjust the **GCODE UP**, **GCODE DOWN**, and **SPEED** fields at the top of the page to match your printer's pen height and movement speed requirements.
 </Note>

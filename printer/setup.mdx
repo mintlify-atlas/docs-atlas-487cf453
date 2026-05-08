@@ -1,0 +1,48 @@
+---
+title: "Attach a pen to your 3D printer and calibrate Z heights"
+description: "Learn how to mount a pen near your printer nozzle and calibrate the Z heights for pen-up and pen-down positions so PenPrint output draws correctly."
+---
+
+Before you can use PenPrint with a physical 3D printer, you need to attach a pen to the printer's carriage and find the Z coordinates that correspond to the pen touching and leaving the paper. This page walks you through both steps.
+
+## What you need
+
+- A 3D printer (any FDM printer that accepts GCODE)
+- A pen or marker that can be positioned near the nozzle
+- Something to secure the pen — a zip tie, a 3D-printed mount, or tape
+- Paper or a drawing surface that fits within the printer's build area
+
+## Mounting the pen
+
+<Steps>
+  <Step title="Clear the nozzle">
+    Remove any loaded filament. If there is residual filament in the hot end, heat the nozzle to your filament's printing temperature and purge or retract it before proceeding.
+  </Step>
+  <Step title="Attach the pen to the carriage">
+    Mount the pen to the side of the nozzle carriage. The pen tip should sit at or below the nozzle height when the carriage is in the pen-down position. Mounting the pen too high will prevent it from reaching the paper.
+  </Step>
+  <Step title="Check the home position">
+    Move the nozzle to its home position and confirm the pen is directly over your paper or drawing surface. Adjust the pen's horizontal position if it sits outside the paper area.
+  </Step>
+  <Step title="Secure the pen firmly">
+    Tighten or re-wrap whatever is holding the pen in place. Any wobble in the mount will appear as inconsistent or wavy lines in the finished drawing. Tug the pen gently in each direction to make sure it does not shift.
+  </Step>
+</Steps>
+
+## Calibrating Z heights
+
+You need to find two Z values for your specific printer and pen setup:
+
+- **Pen down (Z_DOWN):** the Z coordinate at which the pen tip just makes contact with the paper
+- **Pen up (Z_UP):** a Z coordinate high enough that the pen clears the paper when moving between strokes — typically 5–15 mm above pen-down
+
+Use your printer's manual movement controls (for example, the printer LCD, OctoPrint's control panel, or a similar tool) to jog the Z axis:
+
+1. Lower Z slowly until the pen tip just touches the paper — note this value as your **pen-down** height.
+2. Raise Z until the pen tip visibly clears the paper with a comfortable margin — note this value as your **pen-up** height.
+
+Once you have both values, enter them in PenPrint's **GCODE DOWN** and **GCODE UP** fields. See [GCODE settings](/printer/gcode-settings) for details on the exact format.
+
+<Warning>
+  The canvas size is currently fixed at 100 mm × 100 mm. Make sure your paper and drawing area cover at least that space, and that your printer's travel range covers 100 mm in both X and Y. Designs that extend beyond the printer's travel limits will cause the print head to skip or stall.
+</Warning>

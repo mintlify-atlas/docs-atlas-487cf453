@@ -1,133 +1,42 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "PenPrint: Turn vector art into 3D printer drawings"
+description: "PenPrint is a browser-based editor that converts vector art into GCODE instructions your 3D printer can use to physically draw with a mounted pen."
 ---
 
-## Setting up
+PenPrint lets you design vector art — using text and icons — directly in your browser, then generates the GCODE your 3D printer needs to physically draw it with a mounted pen. No design software required, no file conversion steps. Open the editor, build your composition, and download the GCODE in one click.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="circle-info" href="/introduction">
+    Learn what PenPrint does and how the pen-drawing workflow works.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Create your first design and download GCODE in minutes.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Using the Editor" icon="pen-to-square" href="/editor/canvas">
+    Learn how to use the canvas, add text and icons, and arrange objects.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="3D Printer Setup" icon="print" href="/printer/setup">
+    Mount your pen and configure Z-height and speed settings.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## How it works
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Design on the canvas">
+    Add text or SVG icons to the canvas. Move, scale, and rotate objects until your composition looks the way you want.
+  </Step>
+  <Step title="Preview pen strokes">
+    Click **Preview image** to see how your design will look when drawn as actual pen strokes — filled areas and fine details are stripped away, leaving only the paths the printer will follow.
+  </Step>
+  <Step title="Download GCODE">
+    Click **Download GCODE** to generate and save the `.gcode` file. Your design is processed by the built-in `penprint` WebAssembly engine, which converts SVG paths to printer movement commands.
+  </Step>
+  <Step title="Print your art">
+    Load the GCODE on your 3D printer. The nozzle — with a pen mounted beside it — traces your design on paper.
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Make your content agent ready
-
-Make your docs work for humans and AI agents alike.
-
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  Don't have a 3D printer? Use the **Send to me!** button to submit your design. If it looks cool, it might get printed and featured on the site.
+</Note>

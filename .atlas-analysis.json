@@ -1,0 +1,68 @@
+{
+  "projectType": "saas",
+  "projectName": "PenPrint",
+  "projectDescription": "A browser-based vector art editor that converts your designs into GCODE instructions for 3D printer pen drawing.",
+  "theme": "almond",
+  "primaryColor": "#3D7A8A",
+  "lightColor": "#E8F4F7",
+  "darkColor": "#1A3A42",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Using the Editor",
+            "pages": [
+              "editor/canvas",
+              "editor/text",
+              "editor/icons",
+              "editor/actions"
+            ]
+          },
+          {
+            "group": "3D Printer Setup",
+            "pages": [
+              "printer/setup",
+              "printer/gcode-settings",
+              "printer/troubleshooting"
+            ]
+          },
+          {
+            "group": "Self-Hosting",
+            "pages": [
+              "self-hosting/docker",
+              "self-hosting/development"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Browser-based vector art canvas editor powered by Fabric.js",
+    "Text-to-path rendering using a custom hershey-style stroke font",
+    "SVG icon library with hundreds of searchable icons",
+    "Custom SVG upload support",
+    "GCODE generation via compiled WebAssembly (penprint) binary",
+    "Live pen-stroke preview before generating GCODE",
+    "Configurable pen-up/pen-down Z commands and print speed",
+    "Community sharing via 'Send to me!' Supabase integration",
+    "Docker-based deployment support",
+    "URL-based canvas state sharing via base64-encoded SVG"
+  ],
+  "publicApiSurface": [
+    "flatten(svg: string, width: number, height: number, tolerance: number) — WASM function that converts SVG to GCODE paths",
+    "EmscriptenFS.readFile('/out.gcode') — read generated GCODE output from virtual filesystem",
+    "supabase.from('svgs').insert({ svg }) — submit artwork to the community gallery",
+    "TextToSVG(text: string, lineHeight: number) — convert text to SVG path data using built-in stroke font",
+    "Canvas.toSVG({ width, height }) — export canvas contents as SVG string for processing"
+  ]
+}

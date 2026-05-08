@@ -1,0 +1,66 @@
+---
+title: "Preview pen strokes, download GCODE, and share art"
+description: "Use Preview image, Download GCODE, and Send to me! to proof pen-stroke output, export the printer file, and share your art with the community."
+---
+
+At the bottom of the editor are three action buttons. Each one operates on the current state of your canvas and serves a distinct purpose: proofing, exporting, and sharing.
+
+## Preview image
+
+Click **Preview image** to see exactly what the printer will draw.
+
+When you click it, PenPrint exports the canvas as an SVG and passes it to the `penprint` WebAssembly engine. The engine calls `flatten(svg, 100, 100, 0.1)`, which removes all filled areas and reduces the design to pure stroke paths — the only thing a pen plotter can draw.
+
+The result is rendered on the **preview canvas** to the right of the main canvas. What you see there is a faithful representation of the printer's output: no fills, only the paths the pen will follow.
+
+<Tip>
+  Always click **Preview image** before downloading GCODE. If an area of your design looks incorrect in the preview — for example, a shape that disappears because it had no stroke — fix it on the canvas before exporting.
+</Tip>
+
+## Download GCODE
+
+Click **Download GCODE** to generate and download the printer instructions for your design.
+
+This button does everything **Preview image** does, and then:
+
+<Steps>
+  <Step title="Generate raw GCODE">
+    The `penprint` engine processes the SVG and writes raw GCODE to an in-memory file. The output uses three placeholders: `{UP}`, `{DOWN}`, and `{SPEED}`.
+  </Step>
+  <Step title="Substitute your settings">
+    The placeholders are replaced with the values you set in the **GCODE UP**, **GCODE DOWN**, and **SPEED** fields at the top of the editor page.
+
+    | Placeholder | Replaced with |
+    |-------------|---------------|
+    | `{UP}` | Your **GCODE UP** value (default: `G0 Z10`) |
+    | `{DOWN}` | Your **GCODE DOWN** value (default: `G0 Z5`) |
+    | `{SPEED}` | `F` + (your mm/s speed value × 60), giving mm/min |
+  </Step>
+  <Step title="Prepend the preamble">
+    A standard preamble is added to the beginning of the file:
+
+    ```gcode
+    G21
+    G90
+    {UP}
+    G28 X Y
+    ```
+
+    `G21` sets units to millimetres, `G90` switches to absolute positioning, the pen-up command lifts the pen, and `G28 X Y` homes the X and Y axes before the print begins.
+  </Step>
+  <Step title="Download the file">
+    The browser downloads the final GCODE as `out.gcode`, ready to transfer to your 3D printer.
+  </Step>
+</Steps>
+
+## Send to me!
+
+Click **Send to me!** to submit your design to the PenPrint community gallery.
+
+When you click the button, PenPrint checks whether the canvas SVG is longer than **800 characters**. Designs shorter than this threshold are considered blank or trivial and are not submitted. If the design passes the check, it is sent to the gallery via Supabase.
+
+After a successful submission, the button label changes to **"Sent!"** and cannot be clicked again in the same session.
+
+<Note>
+  **Send to me!** is a community sharing option, not a print-on-demand service. Submission does not guarantee your design will be printed. Designs that are selected are physically printed and may be featured on the PenPrint site.
+</Note>

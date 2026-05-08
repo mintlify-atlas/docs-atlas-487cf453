@@ -1,0 +1,71 @@
+---
+title: "Add icons and upload custom SVG files to the canvas"
+description: "Browse hundreds of tagged Bootstrap Icons, search by keyword, upload your own SVG files, and place vector art on the canvas with a single click."
+---
+
+In addition to text, you can add SVG icons and custom vector art to your canvas. PenPrint includes a built-in library of Bootstrap Icons, each tagged with searchable keywords.
+
+## Adding an icon object
+
+<Steps>
+  <Step title="Click the image icon button">
+    Click the image icon button (the picture icon) in the toolbar above the canvas. A default SVG — a circle with a "d" shape inside — is placed on the canvas at a default position and scale.
+  </Step>
+  <Step title="Select the object">
+    The new icon is selected automatically. The **Object Properties** panel on the left switches to show icon controls.
+  </Step>
+  <Step title="Choose a different icon">
+    Use the search input and icon strip in the Object Properties panel to swap the icon for any other in the library.
+  </Step>
+</Steps>
+
+## Object Properties for icons
+
+When an icon object is selected, the left panel shows the following controls:
+
+<AccordionGroup>
+  <Accordion title="Search input and Search button">
+    Type a keyword into the search field (for example, "heart", "printer", or "arrow"), then click **Search**. The icon strip below updates to show only matching icons. The count below the strip shows how many icons were found (for example, "42 icons found").
+  </Accordion>
+  <Accordion title="Icon strip">
+    A horizontally scrollable row of icon thumbnails. Click any icon in the strip to replace the currently selected canvas object with that icon. The replacement preserves the original object's position, scale, and rotation.
+
+    Use the **←** and **→** buttons below the strip to scroll left and right through the results.
+  </Accordion>
+  <Accordion title="Upload SVG">
+    Click **Upload SVG** to open a file picker. Select any `.svg` file from your computer. The selected icon on the canvas is replaced with your uploaded SVG, keeping its current position and scale.
+  </Accordion>
+  <Accordion title="Duplicate and Delete">
+    - **Duplicate** — creates a copy of the selected icon, offset 10px down and to the right
+    - **Delete** — removes the icon from the canvas immediately
+  </Accordion>
+</AccordionGroup>
+
+## Searching the icon library
+
+<Tip>
+  Search is keyword-based — try terms like "arrow", "mail", "person", "chart", or "printer" to find relevant icons. Leave the search field empty and click **Search** to browse all icons in the library.
+</Tip>
+
+The library contains hundreds of Bootstrap Icons. Each icon is tagged with one or more keywords. The search matches against both the icon's filename and its tags, so broad terms like "social" or "document" will return many results, while specific terms like "bitcoin" or "joystick" will return just a few.
+
+## Using a custom SVG
+
+If the built-in library doesn't have what you need, you can upload your own vector art:
+
+<Steps>
+  <Step title="Select an icon object on the canvas">
+    You need an icon object selected before uploading. If you haven't added one yet, click the image icon button in the toolbar first.
+  </Step>
+  <Step title="Click Upload SVG">
+    In the Object Properties panel, click **Upload SVG**. Your browser's file picker opens.
+  </Step>
+  <Step title="Select your SVG file">
+    Choose any `.svg` file from your computer. The file is loaded immediately — no server upload is required.
+  </Step>
+  <Step title="Review the result">
+    The selected canvas object is replaced with your SVG. Its position and scale are preserved. Move and resize it as needed.
+  </Step>
+</Steps>
+
+Icons are served from the `/icons/` directory as individual SVG files.

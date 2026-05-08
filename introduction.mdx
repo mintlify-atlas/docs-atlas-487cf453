@@ -1,0 +1,41 @@
+---
+title: "PenPrint: browser-based vector art for pen plotters"
+description: "PenPrint is a browser-based vector art editor that converts text and SVG icons into GCODE your 3D printer can use to physically draw with a mounted pen."
+---
+
+PenPrint is a browser-based tool that lets you place text and SVG icons on a canvas, preview how your design will look as actual pen strokes, and export a `.gcode` file ready to run on a 3D printer with a mounted pen. No design software, no file conversion steps — everything happens in the browser.
+
+## How the penprint engine works
+
+At the core of PenPrint is the **penprint WebAssembly engine** — a compiled C/C++ binary (`penprint.wasm`) loaded in the browser via Emscripten. When you click **Preview image** or **Download GCODE**, the app exports your canvas as an SVG, passes it to the engine, and calls the `flatten` function:
+
+```javascript
+mod.ccall("flatten", null, ["string", "number", "number", "number"], [svg, 100, 100, 0.1])
+```
+
+`flatten` converts SVG paths into GCODE movement commands and writes the result to `/out.gcode` in the in-browser virtual filesystem. The app then reads that file, prepends the printer initialization header (`G21`, `G90`, `G28 X Y`), substitutes your **GCODE UP**, **GCODE DOWN**, and **SPEED** values, and delivers the file as a download.
+
+## The canvas
+
+The canvas is fixed at **100mm × 100mm**, matching a standard 3D printer workspace. This means every unit in the editor maps directly to one millimeter of movement on your printer.
+
+<Note>
+  The 100mm × 100mm canvas size is currently fixed. Support for adjustable canvas dimensions is planned for a future release.
+</Note>
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Canvas editor" icon="pen-to-square" href="/editor/canvas">
+    Place, move, scale, and rotate objects on a 100mm × 100mm workspace.
+  </Card>
+  <Card title="Text objects" icon="t" href="/editor/text">
+    Add single or multi-line text rendered as vector paths, with adjustable line spacing.
+  </Card>
+  <Card title="Icons & SVG" icon="image" href="/editor/icons">
+    Choose from the built-in icon library or upload your own SVG files.
+  </Card>
+  <Card title="GCODE export" icon="download" href="/printer/gcode-settings">
+    Configure pen-up, pen-down, and speed settings, then download GCODE in one click.
+  </Card>
+</CardGroup>

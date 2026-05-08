@@ -1,0 +1,51 @@
+---
+title: "Add and edit stroke-font text objects on the canvas"
+description: "Add text objects to the canvas, edit content and line spacing in real time, and understand how text renders as single-stroke pen paths ready for printing."
+---
+
+PenPrint lets you place text anywhere on your canvas. Because the output is drawn by a physical pen, text isn't rendered using standard filled fonts — it's converted into stroke paths that the printer traces letter by letter.
+
+## Adding a text object
+
+<Steps>
+  <Step title="Click the T button">
+    Click the **T** button in the toolbar above the canvas. A new text object appears on the canvas at position (50, 50), pre-filled with the placeholder text "enter text hereeeeee".
+  </Step>
+  <Step title="Select the object">
+    The new text object is selected automatically. The **Object Properties** panel on the left switches to show text controls.
+  </Step>
+  <Step title="Type your text">
+    Click into the textarea in the Object Properties panel and replace the placeholder with your own text. Changes apply live — the canvas updates as you type.
+  </Step>
+</Steps>
+
+## Editing text content
+
+Select any existing text object on the canvas to bring up its controls in the Object Properties panel. Type in the **textarea** to update the text. There is no confirm step — every keystroke updates the canvas immediately.
+
+## Adjusting line spacing
+
+The **LINE SPACING** input in the Object Properties panel controls the vertical distance between lines of text. This maps to the `lheight` value used when generating the stroke path.
+
+- Default value: **20**
+- Increase the value for more space between lines
+- Decrease it to bring lines closer together
+
+Changes to line spacing take effect the next time you edit the text content.
+
+## Duplicating and deleting text
+
+The Object Properties panel includes two action buttons for the selected text object:
+
+- **Duplicate** — creates a copy of the object, offset 10px down and to the right
+- **Delete** — removes the object from the canvas immediately
+
+## How text rendering works
+
+<Note>
+  Because text is rendered as stroke paths — not standard web fonts — each letter is drawn as a series of individual pen strokes. The visual result may look quite different from a typical font. This is intentional: the appearance on screen exactly matches what the printer will draw, stroke for stroke.
+</Note>
+
+Internally, text is converted using a `TextToSVG(text, lineHeight)` function. This function walks the built-in Hershey-style stroke font data and builds an SVG path string from coordinate sequences, one character at a time. The result is a single continuous path that the printer follows without lifting the pen between strokes within a letter.
+
+This approach is ideal for pen plotters: there are no fills to approximate, no outlines to trace — only the paths that a real pen can draw.

@@ -1,0 +1,60 @@
+---
+title: "Configure GCODE UP, GCODE DOWN, and SPEED settings"
+description: "Configure the three GCODE settings in PenPrint — GCODE UP, GCODE DOWN, and SPEED — to control how the output file lifts, lowers, and moves the pen."
+---
+
+PenPrint exposes three settings at the top of the editor that control how the downloaded GCODE file operates your printer. You set these before clicking **Download GCODE**, and PenPrint substitutes them into the output file automatically.
+
+## The three settings
+
+### GCODE UP
+
+**Default:** `G0 Z10`
+
+This is the full GCODE command sent to lift the pen off the paper between strokes. Replace the Z value with your calibrated pen-up height — for example, `G0 Z8` or `G0 Z15`.
+
+Every `{UP}` placeholder in the raw GCODE output is replaced with this command when you download the file.
+
+### GCODE DOWN
+
+**Default:** `G0 Z5`
+
+This is the full GCODE command sent to lower the pen onto the paper. Replace the Z value with your calibrated pen-down height — for example, `G0 Z2.5` or `G0 Z1`.
+
+Every `{DOWN}` placeholder in the raw GCODE output is replaced with this command when you download the file.
+
+### SPEED (mm/s)
+
+**Default:** `22`
+
+The print speed in millimeters per second. PenPrint multiplies this value by 60 and outputs it as an `F` feedrate in the GCODE file. For example, a speed of `22` mm/s produces `F1320` in the output.
+
+Slower speeds produce cleaner, more consistent lines. Faster speeds work well for simple designs with long, straight strokes.
+
+<Note>
+  You enter the full GCODE command in the **GCODE UP** and **GCODE DOWN** fields, not just a Z value. This means you can use any valid GCODE command — for example, `G1 Z5 F500` to control the speed of the pen-lowering move separately from the drawing speed.
+</Note>
+
+## GCODE preamble
+
+When you click **Download GCODE**, PenPrint prepends the following header to your file before any drawing moves:
+
+```gcode
+G21        ; set units to millimeters
+G90        ; absolute positioning
+<GCODE UP> ; your configured pen-up command (e.g. G0 Z10)
+G28 X Y    ; home X and Y axes
+```
+
+The third line is replaced with your actual **GCODE UP** value when the file downloads. With the default setting of `G0 Z10`, the printer lifts the pen to Z=10 mm before homing the axes.
+
+## Example values
+
+| Setting | Example value | Description |
+|---|---|---|
+| GCODE UP | `G0 Z10` | Pen lifts to Z=10 mm between strokes |
+| GCODE UP | `G1 Z8 F300` | Pen lifts slowly to Z=8 mm |
+| GCODE DOWN | `G0 Z1` | Pen presses down to Z=1 mm |
+| GCODE DOWN | `G1 Z2 F200` | Pen lowers slowly to Z=2 mm |
+| SPEED | `15` | 15 mm/s → F900 feedrate |
+| SPEED | `30` | 30 mm/s → F1800 feedrate |

@@ -1,0 +1,60 @@
+---
+title: "Canvas overview: layout, toolbar, and object editing"
+description: "The canvas is your 100mm×100mm workspace powered by Fabric.js — everything you design here becomes the pen strokes your printer will draw."
+---
+
+The canvas is the heart of PenPrint. Every text object and icon you add lives here, and what you see on the canvas maps directly to what the printer draws on paper.
+
+## Canvas dimensions
+
+The canvas is fixed at **400×400px** on desktop and **360×360px** on mobile. Both sizes represent the same physical area: a **100mm×100mm** workspace — the standard working area for PenPrint's 3D printer output.
+
+<Note>
+  The 100mm×100mm workspace size is currently fixed. Support for adjustable bed sizes is planned for a future release.
+</Note>
+
+## Layout overview
+
+The editor is arranged in three columns:
+
+<CardGroup cols={3}>
+  <Card title="Object Properties" icon="sliders">
+    The left panel. Context-sensitive — it shows controls for whichever object is currently selected. Empty when nothing is selected.
+  </Card>
+  <Card title="Canvas" icon="pen-tool">
+    The center panel. Your main workspace. Add, move, scale, and rotate objects here.
+  </Card>
+  <Card title="Preview" icon="eye">
+    The right panel. Appears only after you click **Preview image**. Shows how your design will look as pen strokes, with fills removed.
+  </Card>
+</CardGroup>
+
+## The toolbar
+
+Above the canvas you'll find two buttons for adding objects to your design:
+
+| Button | What it adds |
+|--------|--------------|
+| **T** | A text object using the built-in stroke font |
+| Image icon | An SVG icon from the built-in library |
+
+Click either button to place a new object at a default position on the canvas.
+
+## Selecting and editing objects
+
+Click any object on the canvas to select it. When selected:
+
+- The **Object Properties** panel on the left updates to show controls specific to that object type (text or icon).
+- Corner handles appear around the object — drag them to **scale** it.
+- A rotation handle appears above the object — drag it to **rotate** it.
+- Drag the object body to **move** it freely.
+
+Click on an empty area of the canvas to deselect the current object and clear the Object Properties panel.
+
+## The preview canvas
+
+After clicking **Preview image**, a preview canvas appears to the right of the main canvas. This preview shows your design as it will actually be drawn — filled areas are removed and only stroke paths remain. Use it to verify your design before generating GCODE.
+
+## URL sharing
+
+You can share a design by encoding the canvas state as a base64 SVG and appending it to the editor URL as a `?svgB64=` query parameter. When someone opens that URL, the design is automatically loaded onto the canvas.
